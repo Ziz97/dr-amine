@@ -11,9 +11,9 @@ export default function Home() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="text-center lg:text-start order-2 lg:order-1">
             <p className="ds-eyebrow mb-4">Cabinet dentaire · Témara</p>
-            <h2 className="ds-hero-title text-3xl sm:text-4xl lg:text-[2.75rem] mb-6 max-w-xl mx-auto lg:mx-0">
+            <h1 className="ds-hero-title text-3xl sm:text-4xl lg:text-[2.75rem] mb-6 max-w-xl mx-auto lg:mx-0">
               {t("home.title")}
-            </h2>
+            </h1>
             <div className="ds-divider mb-8 lg:mx-0" />
             <a href="#contact" className="ds-btn-primary">
               {t("home.cta")}

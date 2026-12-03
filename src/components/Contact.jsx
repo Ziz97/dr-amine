@@ -22,9 +22,9 @@ export default function Contact() {
     <section id="contact" className="ds-section ds-section--purple pb-24">
       <div className="container mx-auto px-6 text-center max-w-2xl">
         <p className="ds-eyebrow mb-3 text-brand-gold-light">{t("nav.contact")}</p>
-        <h3 className="font-display text-3xl md:text-4xl font-semibold text-white mb-4">
+        <h2 className="font-display text-3xl md:text-4xl font-semibold text-white mb-4">
           {t("contact.title")}
-        </h3>
+        </h2>
         <div className="ds-divider ds-divider--center mb-8" />
         <p
           className="ds-text mb-10 text-white/85 [&_strong]:text-brand-gold-light [&_strong]:font-semibold"
