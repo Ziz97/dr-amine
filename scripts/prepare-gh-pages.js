@@ -29,7 +29,7 @@ compatibility_date = "2025-04-01"
 
 [assets]
 directory = "./"
-not_found_handling = "single-page-application"
+not_found_handling = "404-page"
 `;
 
 const assetsIgnore = `node_modules

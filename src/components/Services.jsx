@@ -15,6 +15,8 @@ export default function Services() {
 
   useEffect(() => {
     if (items.length <= 1) return undefined;
+    // Pas de défilement automatique si l'utilisateur a demandé moins d'animations
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
 
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
@@ -29,13 +31,11 @@ export default function Services() {
     <section id="services" className="ds-section ds-section--cream-dark">
       <div className="container mx-auto px-6 text-center">
         <p className="ds-eyebrow mb-3">{t("nav.services")}</p>
-        <h3 className="ds-title text-3xl md:text-4xl mb-4">{t("services.title")}</h3>
+        <h2 className="ds-title text-3xl md:text-4xl mb-4">{t("services.title")}</h2>
         <div className="ds-divider ds-divider--center mb-12" />
 
         <div
           className="relative mx-auto max-w-4xl min-h-[420px]"
-          aria-live="polite"
-          aria-atomic="true"
         >
           {items.map((item, i) => {
             const src = getServiceImage(item.image);

@@ -22,6 +22,8 @@ export default function Testimonials() {
 
   useEffect(() => {
     if (items.length <= 1) return undefined;
+    // Pas de défilement automatique si l'utilisateur a demandé moins d'animations
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
 
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
@@ -36,13 +38,11 @@ export default function Testimonials() {
     <section id="testimonials" className="ds-section bg-white text-center">
       <div className="container mx-auto px-6">
         <p className="ds-eyebrow mb-3">{t("nav.testimonials")}</p>
-        <h3 className="ds-title text-3xl md:text-4xl mb-4">{t("testimonials.title")}</h3>
+        <h2 className="ds-title text-3xl md:text-4xl mb-4">{t("testimonials.title")}</h2>
         <div className="ds-divider ds-divider--center mb-12" />
 
         <div
           className="relative mx-auto max-w-2xl min-h-[300px]"
-          aria-live="polite"
-          aria-atomic="true"
         >
           {items.map((item, i) => (
             <div
@@ -59,9 +59,9 @@ export default function Testimonials() {
                 <p className="ds-text italic mb-5 whitespace-pre-line text-brand-purple-muted">
                   "{item.quote}"
                 </p>
-                <h4 className="font-display text-xl font-semibold u-color-dark-purple">
+                <h3 className="font-display text-xl font-semibold u-color-dark-purple">
                   {item.name}
-                </h4>
+                </h3>
               </div>
             </div>
           ))}
